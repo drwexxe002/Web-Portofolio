@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume | Dewi Rahmawati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style_cv.css">
+</head>
+
+<body>
+<div class="container">
+
+  <header class="topbar">
+    <div class="logo">Dewi Rahmawati<span> interactive CV.</span></div>
+    <div class="actions">
+      <button class="btn" onclick="toggleTheme()">◐ Tema</button>
+      <button class="btn primary" onclick="window.print()">↓ Simpan PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="avatar">
+  <img src="Pas foto.jpg" alt="Foto Dewi Rahmawati">
+</div>
+      <h2>Dewi Rahmawati</h2>
+      <div class="role">Informatics Engineering Student</div>
+      <div class="location">Lamongan, Jawa Timur</div>
+
+      <hr>
+      <div class="nav-title">Navigasi CV</div>
+      <nav class="nav">
+        <a href="#profil" class="active">Profil</a>
+        <a href="#pendidikan">Pendidikan</a>
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#prestasi">Prestasi</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <hr>
+      <div class="nav-title">Kontak</div>
+      <div class="contact-info">
+        <p>Email</p>
+        <a href="mailto:dewiirr455@gmail.com">
+          dewiirr455@gmail.com
+        </a>
+        <br><br>
+        <p>GitHub</p>
+        <a href="https://github.com/drwexxe002" target="_blank">
+          github.com/drwexxe002
+        </a>
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <section class="hero" id="profil">
+        <div class="eyebrow">Personal Resume · 2026</div>
+        <h1>Halo, saya Dewi.</h1>
+        <p>
+          Mahasiswa D3 Teknik Informatika yang memiliki ketertarikan
+          pada web development, teknologi, dan analisis data.
+          Memiliki latar belakang Desain Komunikasi Visual serta
+          tertarik menggabungkan kreativitas visual dengan logika
+          pemrograman untuk membangun solusi digital.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>2026</strong>
+            <small>Mulai Kuliah TI</small>
+          </div>
+          <div class="stat">
+            <strong>3+</strong>
+            <small>Proyek Website</small>
+          </div>
+          <div class="stat">
+            <strong>DKV</strong>
+            <small>Latar Belakang</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="pendidikan">
+        <div class="section-heading">
+          <span class="number">01</span>
+          <h2>Pendidikan</h2>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <h3>Politeknik Elektronika Negeri Surabaya (PENS)</h3>
+            <small>2026 – Sekarang</small>
+          </div>
+          <p>D3 Teknik Informatika · PSDKU Lamongan</p>
+          <p>
+            Mempelajari dasar pemrograman, algoritma, logika,
+            sistem informasi, dan pengembangan web.
+          </p>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <h3>SMK Muhammadiyah 4 Lamongan</h3>
+            <small>Sebelumnya</small>
+          </div>
+          <p>Desain Komunikasi Visual (DKV)</p>
+          <p>
+            Mempelajari desain grafis, pengolahan visual,
+            dan dasar produksi media kreatif.
+          </p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="pengalaman">
+        <div class="section-heading">
+          <span class="number">02</span>
+          <h2>Pengalaman</h2>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <h3>Praktik Kerja Lapangan</h3>
+            <small>Trinity Photography Studio</small>
+          </div>
+          <p>
+            Membantu proses pengolahan dan penyuntingan file foto
+            serta desain grafis. Mengembangkan ketelitian,
+            kreativitas, dan kemampuan mengikuti instruksi kerja.
+          </p>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <h3>Sekretaris IPM</h3>
+            <small>Organisasi Sekolah</small>
+          </div>
+          <p>
+            Memperoleh pengalaman dalam administrasi organisasi,
+            koordinasi, dan pengelolaan informasi kegiatan.
+          </p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="proyek">
+        <div class="section-heading">
+          <span class="number">03</span>
+          <h2>Proyek</h2>
+        </div>
+
+        <div class="item">
+          <h3>MeowMate — Cat Community Platform</h3>
+          <small>HTML · CSS · Bootstrap 5 · JavaScript</small>
+          <p>
+            Website komunitas pecinta kucing dengan fitur
+            galeri, diskusi, event, dan simulasi donasi.
+            Dibuat sebagai proyek pembelajaran web development.
+          </p>
+          <a class="project-link"
+             href="https://drwexxe002.github.io/Meowmate/"
+             target="_blank">Lihat Live Demo ↗</a>
+        </div>
+
+        <div class="item">
+          <h3>Dashboard Admin Kursus Online</h3>
+          <small>HTML · Bootstrap 5</small>
+          <p>
+            Membuat dashboard admin sederhana dengan sidebar,
+            kartu statistik, dan tabel pengelolaan kursus.
+          </p>
+        </div>
+
+        <div class="item">
+          <h3>Kalkulator Sederhana</h3>
+          <small>HTML · CSS · JavaScript</small>
+          <p>
+            Aplikasi kalkulator interaktif yang melakukan
+            perhitungan langsung melalui browser.
+          </p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="keahlian">
+        <div class="section-heading">
+          <span class="number">04</span>
+          <h2>Keahlian</h2>
+        </div>
+
+        <p style="margin-bottom:18px">
+          Kemampuan yang sedang dikembangkan melalui pembelajaran
+          dan proyek mandiri.
+        </p>
+
+        <div class="skill">
+          <div class="skill-info">
+            <span>HTML & CSS</span><span>Dasar</span>
+          </div>
+          <div class="bar"><div class="fill" style="width:30%"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-info">
+            <span>Bootstrap</span><span>Dasar</span>
+          </div>
+          <div class="bar"><div class="fill" style="width:30%"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-info">
+            <span>JavaScript</span><span>Dasar / sedang dipelajari</span>
+          </div>
+          <div class="bar"><div class="fill" style="width:15%"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-info">
+            <span>C / C++</span><span>Dasar / sedang dipelajari</span>
+          </div>
+          <div class="bar"><div class="fill" style="width:15%"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-info">
+            <span>Desain Grafis</span><span>Pengalaman sebelumnya</span>
+          </div>
+          <div class="bar"><div class="fill" style="width:50%"></div></div>
+        </div>
+
+        <div class="tag-list">
+          <span class="tag">Visual Studio Code</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Dev-C++</span>
+          <span class="tag">Bootstrap</span>
+        </div>
+      </section>
+
+      <section class="section reveal" id="prestasi">
+        <div class="section-heading">
+          <span class="number">05</span>
+          <h2>Prestasi & Sertifikasi</h2>
+        </div>
+
+        <div class="item">
+          <h3>Juara 3 Olimpiade Matematika</h3>
+          <p>Prestasi akademik tingkat sekolah/kompetisi.</p>
+        </div>
+
+        <div class="item">
+          <h3>Juara 3 Pidato Bahasa Inggris</h3>
+          <p>Pengalaman kompetisi dan komunikasi publik.</p>
+        </div>
+
+        <div class="item">
+          <h3>RevoU — Data Analytics Mini Course</h3>
+          <p>
+            Mengikuti pembelajaran pengantar analisis data
+            dan menyelesaikan tes dengan hasil sempurna.
+          </p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="kontak">
+        <div class="section-heading">
+          <span class="number">06</span>
+          <h2>Kontak</h2>
+        </div>
+        <p>
+          Terbuka untuk kesempatan belajar, kolaborasi,
+          proyek, dan pengalaman magang.
+        </p>
+
+        <div class="tag-list">
+          <a class="btn primary"
+             href="mailto:dewiirr455@gmail.com">
+             Hubungi Saya ↗
+          </a>
+          <button class="btn" onclick="copyEmail()">
+            Salin Email
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    © 2026 Dewi Rahmawati · Personal Resume
+  </footer>
+</div>
+
+<script src="script_cv.js" ></script>
+
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Love</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <script src="S.js"></script>
+
+    <style>
+        :root {
+            --blush: #f8e3df;
+            --nude: #ecd0c4;
+            --cream: #fff7f3;
+            --rose: #d97a91;
+            --rose-dark: #b85a72;
+            --rosewood: #5e3341;
+            font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            color: var(--rosewood);
+            background:
+                radial-gradient(circle at 15% 10%, #fbd5dc 0, transparent 40%),
+                radial-gradient(circle at 90% 90%, var(--nude) 0, transparent 45%),
+                var(--blush);
+        }
+
+        .kartu {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            padding: 36px 28px 30px;
+            background: var(--cream);
+            border-radius: 28px;
+            box-shadow: 0 18px 40px rgba(184, 90, 114, 0.22);
+            border: 2px solid var(--nude);
+        }
+
+        .hati-pojok {
+            position: absolute;
+            font-size: 22px;
+            color: var(--rose);
+            opacity: 0.55;
+        }
+
+        .kiri-atas {
+            top: 14px;
+            left: 18px;
+        }
+
+        .kanan-atas {
+            top: 14px;
+            right: 18px;
+        }
+
+        .kiri-bawah {
+            bottom: 12px;
+            left: 18px;
+        }
+
+        .kanan-bawah {
+            bottom: 12px;
+            right: 18px;
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            text-align: center;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 2.4rem;
+            color: var(--rose-dark);
+        }
+
+        .hati-judul {
+            display: inline-block;
+            animation: berdetak 1.6s ease-in-out infinite;
+        }
+
+        @keyframes berdetak {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.18);
+            }
+        }
+
+        .subjudul {
+            margin: 0 0 24px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            font: inherit;
+            font-size: 1.1rem;
+            color: var(--rosewood);
+            background: #fff;
+            border: 2px solid var(--nude);
+            border-radius: 14px;
+        }
+
+        input[type="number"]:focus {
+            outline: 3px solid rgba(217, 122, 145, 0.35);
+            border-color: var(--rose);
+        }
+
+        .operasi {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 4px 0 14px;
+        }
+
+        button {
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            border-radius: 14px;
+            transition: transform 0.12s, background 0.12s;
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--rosewood);
+            outline-offset: 2px;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-operasi {
+            padding: 14px 0;
+            font-size: 1.5rem;
+            color: #fff;
+            background: var(--rose);
+        }
+
+        .btn-operasi:hover {
+            background: var(--rose-dark);
+        }
+
+        .btn-reset {
+            width: 100%;
+            padding: 12px;
+            color: var(--rosewood);
+            background: var(--nude);
+        }
+
+        .btn-reset:hover {
+            background: #e2bfb1;
+        }
+
+        .hasil {
+            margin-top: 20px;
+            padding: 16px;
+            min-height: 88px;
+            text-align: center;
+            background: var(--blush);
+            border: 2px dashed var(--rose);
+            border-radius: 18px;
+        }
+
+        .hasil .ekspresi {
+            margin: 0 0 4px;
+            font-size: 0.95rem;
+        }
+
+        .hasil .angka {
+            margin: 0;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-style: italic;
+            font-size: 2.2rem;
+            color: var(--rose-dark);
+            word-break: break-all;
+        }
+
+        .hasil .error {
+            margin: 8px 0 0;
+            font-weight: 700;
+            color: #a8324d;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hati-judul {
+                animation: none;
+            }
+
+            button {
+                transition: none;
+            }
+        }
+    </style>
+
+    <!-- JavaScript di dalam head -->
+    <script>
+        // Mengambil dua angka dari input, mengembalikan null jika tidak valid
+        function ambilAngka() {
+            var a = document.getElementById("angka1").value;
+            var b = document.getElementById("angka2").value;
+
+            if (a === "" || b === "") {
+                tampilkanError("Isi kedua angka dulu ya ♡");
+                return null;
+            }
+            return { x: parseFloat(a), y: parseFloat(b) };
+        }
+
+        function tampilkanError(pesan) {
+            document.getElementById("hasil").innerHTML =
+                '<p class="error">' + pesan + '</p>';
+        }
+
+        function tampilkanHasil(x, simbol, y, nilai) {
+            // toFixed + parseFloat untuk merapikan hasil desimal (mis. 0.1 + 0.2)
+            nilai = parseFloat(nilai.toFixed(10));
+            document.getElementById("hasil").innerHTML =
+                '<p class="ekspresi">' + x + ' ' + simbol + ' ' + y + ' =</p>' +
+                '<p class="angka">' + nilai + ' ♡</p>';
+        }
+
+        function hitung(operasi) {
+            var angka = ambilAngka();
+            if (angka === null) return;
+
+            var x = angka.x;
+            var y = angka.y;
+
+            if (operasi === "tambah") {
+                tampilkanHasil(x, "+", y, x + y);
+            } else if (operasi === "kurang") {
+                tampilkanHasil(x, "−", y, x - y);
+            } else if (operasi === "kali") {
+                tampilkanHasil(x, "×", y, x * y);
+            } else if (operasi === "bagi") {
+                if (y === 0) {
+                    tampilkanError("Tidak bisa dibagi dengan nol ya ♡");
+                    return;
+                }
+                tampilkanHasil(x, "÷", y, x / y);
+            }
+        }
+
+        function resetKalkulator() {
+            document.getElementById("angka1").value = "";
+            document.getElementById("angka2").value = "";
+            document.getElementById("hasil").innerHTML =
+                '<p class="ekspresi">Hasil hitunganmu muncul di sini</p>';
+            document.getElementById("angka1").focus();
+        }
+    </script>
+</head>
+
+<body>
+    <main class="kartu">
+        <span class="hati-pojok kiri-atas">♡</span>
+        <span class="hati-pojok kanan-atas">♡</span>
+        <span class="hati-pojok kiri-bawah">♡</span>
+        <span class="hati-pojok kanan-bawah">♡</span>
+
+        <h1>Kalkulator <span class="hati-judul">♥</span></h1>
+        <p class="subjudul">Hitung-hitungan manis untuk harimu</p>
+
+        <label for="angka1">Angka pertama</label>
+        <input type="number" id="angka1" placeholder="Contoh: 12" step="any">
+
+        <label for="angka2">Angka kedua</label>
+        <input type="number" id="angka2" placeholder="Contoh: 4" step="any">
+
+        <div class="operasi">
+            <button class="btn-operasi" onclick="hitung('tambah')" aria-label="Tambah">+</button>
+            <button class="btn-operasi" onclick="hitung('kurang')" aria-label="Kurang">−</button>
+            <button class="btn-operasi" onclick="hitung('kali')" aria-label="Kali">×</button>
+            <button class="btn-operasi" onclick="hitung('bagi')" aria-label="Bagi">÷</button>
+        </div>
+
+        <button class="btn-reset" onclick="resetKalkulator()">Reset</button>
+
+        <div class="hasil" id="hasil" aria-live="polite">
+            <p class="ekspresi">Hasil hitunganmu muncul di sini</p>
+        </div>
+    </main>
+</body>
+
+</html>

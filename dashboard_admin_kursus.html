@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduManage | Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root{--navy:#172554;--blue:#2563eb;--bg:#f4f7fb;--muted:#64748b}
+    body{background:var(--bg);color:#1e293b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+    .topbar{background:#fff;border-bottom:1px solid #e8edf5}
+    .brand-mark{width:36px;height:36px;border-radius:11px;background:var(--blue);color:#fff;display:inline-grid;place-items:center}
+    .navbar .nav-link{font-weight:500;color:#475569}.navbar .nav-link.active,.navbar .nav-link:hover{color:var(--blue)}
+    .sidebar{background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:16px;position:sticky;top:88px}
+    .sidebar .list-group-item{border:0;border-radius:10px;margin:3px 0;padding:11px 12px;color:#475569;display:flex;align-items:center;gap:10px}
+    .sidebar .list-group-item.active{background:#eaf1ff;color:#1d4ed8;font-weight:600}
+    .sidebar .list-group-item .badge{margin-left:auto}
+    .content-card,.stat-card{background:#fff;border:1px solid #e8edf5;border-radius:16px;box-shadow:0 4px 18px rgba(15,23,42,.035)}
+    .stat-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:20px}
+    .muted{color:var(--muted)}.page-title{font-weight:750;letter-spacing:-.5px}
+    .table thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b;background:#f8fafc;border-bottom:0}
+    .table td{vertical-align:middle}.course-thumb{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px}
+    .form-label{font-weight:600;font-size:.9rem}.section-title{font-weight:700}
+    .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#dbeafe;color:#1d4ed8;font-weight:700}
+    @media(max-width:991.98px){.sidebar{position:static}.navbar .navbar-nav{padding-top:8px}.sidebar-wrap{margin-bottom:18px}}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg topbar sticky-top">
+  <div class="container-fluid px-3 px-lg-4">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#dashboard"><span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span> EduManage</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-lg-4 me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#dashboard">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="#courses">Kursus</a></li>
+        <li class="nav-item"><a class="nav-link" href="#students">Siswa</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reports">Laporan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#settings">Pengaturan</a></li>
+      </ul>
+      <form class="d-flex me-lg-3 mb-3 mb-lg-0" role="search" id="navbarSearch">
+        <div class="input-group"><span class="input-group-text bg-light border-end-0"><i class="bi bi-search"></i></span><input class="form-control bg-light border-start-0" id="navSearchInput" type="search" placeholder="Cari kursus..." aria-label="Cari kursus"></div>
+      </form>
+      <div class="dropdown">
+        <button class="btn btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false"><span class="avatar">AD</span><span class="text-start d-none d-sm-inline"><span class="d-block fw-semibold small">Admin Demo</span><span class="d-block muted" style="font-size:.72rem">Administrator</span></span><i class="bi bi-chevron-down small"></i></button>
+        <ul class="dropdown-menu dropdown-menu-end shadow-sm"><li><a class="dropdown-item" href="#profile"><i class="bi bi-person me-2"></i>Profil Admin</a></li><li><a class="dropdown-item" href="#settings"><i class="bi bi-gear me-2"></i>Pengaturan</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li></ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container-fluid px-3 px-lg-4 py-4">
+  <div class="row g-4">
+    <aside class="col-lg-2 sidebar-wrap">
+      <div class="sidebar">
+        <div class="small text-uppercase fw-bold muted mb-2 px-2">Menu Utama</div>
+        <div class="list-group list-group-flush">
+          <a href="#dashboard" class="list-group-item active"><i class="bi bi-grid-1x2"></i>Dashboard <span class="badge text-bg-primary">1</span></a>
+          <a href="#courses" class="list-group-item"><i class="bi bi-journals"></i>Kursus Aktif <span class="badge text-bg-success">8</span></a>
+          <a href="#tasks" class="list-group-item"><i class="bi bi-clipboard-check"></i>Tugas <span class="badge text-bg-warning">5</span></a>
+          <a href="#discussions" class="list-group-item"><i class="bi bi-chat-dots"></i>Diskusi <span class="badge text-bg-info">3</span></a>
+          <a href="#help" class="list-group-item"><i class="bi bi-question-circle"></i>Bantuan <span class="badge text-bg-secondary">?</span></a>
+        </div>
+        <hr>
+        <div class="small text-uppercase fw-bold muted mb-2 px-2">Lainnya</div>
+        <a href="#profile" class="list-group-item"><i class="bi bi-person-circle"></i>Profil Admin</a>
+        <a href="#settings" class="list-group-item"><i class="bi bi-sliders"></i>Pengaturan</a>
+        <div class="rounded-3 p-3 mt-3" style="background:#eff6ff"><div class="fw-semibold small mb-1">Butuh bantuan?</div><p class="muted small mb-2">Kunjungi pusat bantuan EduManage.</p><a href="#help" class="small fw-semibold text-decoration-none">Lihat bantuan <i class="bi bi-arrow-right"></i></a></div>
+      </div>
+    </aside>
+
+    <section class="col-lg-10" id="dashboard">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div><div class="muted small mb-1">Beranda / Dashboard</div><h1 class="page-title h3 mb-1">Dashboard Admin</h1><p class="muted mb-0">Selamat datang kembali, Admin! Berikut ringkasan aktivitas kursus.</p></div>
+        <div class="d-flex gap-2"><button class="btn btn-outline-secondary" onclick="window.print()"><i class="bi bi-printer me-1"></i> Cetak</button><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCourseModal"><i class="bi bi-plus-lg me-1"></i> Tambah Kursus</button></div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3"><div class="stat-card p-3"><div class="d-flex justify-content-between"><div><div class="muted small">Total Kursus</div><div class="h3 fw-bold mb-1" id="totalCourses">8</div><span class="text-success small"><i class="bi bi-arrow-up-right"></i> 2 kursus baru</span></div><div class="stat-icon" style="background:#eaf1ff;color:#2563eb"><i class="bi bi-journals"></i></div></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="stat-card p-3"><div class="d-flex justify-content-between"><div><div class="muted small">Total Siswa</div><div class="h3 fw-bold mb-1">1.240</div><span class="text-success small"><i class="bi bi-arrow-up-right"></i> 12% bulan ini</span></div><div class="stat-icon" style="background:#e9f9ef;color:#16a34a"><i class="bi bi-people"></i></div></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="stat-card p-3"><div class="d-flex justify-content-between"><div><div class="muted small">Tugas Menunggu</div><div class="h3 fw-bold mb-1">56</div><span class="text-warning small"><i class="bi bi-clock"></i> Perlu diperiksa</span></div><div class="stat-icon" style="background:#fff5e6;color:#d97706"><i class="bi bi-clipboard-check"></i></div></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="stat-card p-3"><div class="d-flex justify-content-between"><div><div class="muted small">Diskusi Baru</div><div class="h3 fw-bold mb-1">23</div><span class="text-primary small"><i class="bi bi-chat-dots"></i> Belum dibaca</span></div><div class="stat-icon" style="background:#f3e8ff;color:#9333ea"><i class="bi bi-chat-left-text"></i></div></div></div></div>
+      </div>
+
+      <div class="content-card p-3 p-lg-4 mb-4" id="courses">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h2 class="section-title h5 mb-1">Daftar Kursus</h2><p class="muted small mb-0">Kelola kursus yang tersedia pada platform.</p></div>
+          <div class="d-flex flex-wrap gap-2">
+            <div class="dropdown"><button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-funnel me-1"></i>Filter Status</button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item status-filter" data-status="all">Semua status</button></li><li><button class="dropdown-item status-filter" data-status="Aktif">Aktif</button></li><li><button class="dropdown-item status-filter" data-status="Draft">Draft</button></li><li><button class="dropdown-item status-filter" data-status="Nonaktif">Nonaktif</button></li></ul></div>
+            <div class="dropdown"><button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-gear me-1"></i>Pengaturan cepat</button><div class="dropdown-menu dropdown-menu-end p-3" style="width:280px"><form id="quickSettings"><label class="form-label" for="rowsPerPage">Tampilan data</label><select class="form-select form-select-sm mb-3" id="rowsPerPage"><option>Semua data</option><option>5 data</option><option>10 data</option></select><div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="showStudentCount" checked><label class="form-check-label small" for="showStudentCount">Tampilkan jumlah siswa</label></div><button class="btn btn-primary btn-sm w-100" type="submit">Simpan pengaturan</button></form></div></div>
+          </div>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-md-5"><label class="form-label" for="advancedSearch">Pencarian lanjutan</label><div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" id="advancedSearch" placeholder="Cari nama kursus atau pengajar..."></div></div>
+          <div class="col-md-3"><label class="form-label" for="categoryFilter">Kategori</label><select class="form-select" id="categoryFilter"><option value="all">Semua kategori</option><option>Teknologi</option><option>Desain</option><option>Bisnis</option></select></div>
+          <div class="col-md-2"><label class="form-label" for="levelFilter">Tingkat</label><select class="form-select" id="levelFilter"><option value="all">Semua</option><option>Pemula</option><option>Menengah</option><option>Lanjutan</option></select></div>
+          <div class="col-md-2 d-flex align-items-end"><button class="btn btn-light border w-100" id="resetFilters"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button></div>
+        </div>
+        <div class="table-responsive"><table class="table align-middle mb-0" id="courseTable"><thead><tr><th>Kursus</th><th>Pengajar</th><th class="student-count">Siswa</th><th>Kategori</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="courseTableBody">
+          <tr data-status="Aktif" data-category="Teknologi" data-level="Pemula"><td><div class="d-flex align-items-center gap-2"><div class="course-thumb" style="background:#eaf1ff;color:#2563eb"><i class="bi bi-code-slash"></i></div><div><div class="fw-semibold">Dasar Pemrograman Web</div><div class="muted small">KRS-001</div></div></div></td><td>Andi Pratama</td><td class="student-count">240</td><td>Teknologi</td><td><span class="badge text-bg-success">Aktif</span></td><td><div class="dropdown"><button class="btn btn-sm btn-light border dropdown-toggle" data-bs-toggle="dropdown">Aksi</button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item view-course">Lihat detail</button></li><li><button class="dropdown-item edit-course">Edit</button></li><li><button class="dropdown-item text-danger delete-course">Hapus</button></li></ul></div></td></tr>
+          <tr data-status="Aktif" data-category="Desain" data-level="Menengah"><td><div class="d-flex align-items-center gap-2"><div class="course-thumb" style="background:#f3e8ff;color:#9333ea"><i class="bi bi-palette"></i></div><div><div class="fw-semibold">UI/UX Design Fundamental</div><div class="muted small">KRS-002</div></div></div></td><td>Siti Amalia</td><td class="student-count">185</td><td>Desain</td><td><span class="badge text-bg-success">Aktif</span></td><td><div class="dropdown"><button class="btn btn-sm btn-light border dropdown-toggle" data-bs-toggle="dropdown">Aksi</button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item view-course">Lihat detail</button></li><li><button class="dropdown-item edit-course">Edit</button></li><li><button class="dropdown-item text-danger delete-course">Hapus</button></li></ul></div></td></tr>
+          <tr data-status="Draft" data-category="Bisnis" data-level="Pemula"><td><div class="d-flex align-items-center gap-2"><div class="course-thumb" style="background:#fff5e6;color:#d97706"><i class="bi bi-graph-up"></i></div><div><div class="fw-semibold">Digital Marketing Dasar</div><div class="muted small">KRS-003</div></div></div></td><td>Budi Santoso</td><td class="student-count">0</td><td>Bisnis</td><td><span class="badge text-bg-warning">Draft</span></td><td><div class="dropdown"><button class="btn btn-sm btn-light border dropdown-toggle" data-bs-toggle="dropdown">Aksi</button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item view-course">Lihat detail</button></li><li><button class="dropdown-item edit-course">Edit</button></li><li><button class="dropdown-item text-danger delete-course">Hapus</button></li></ul></div></td></tr>
+          <tr data-status="Nonaktif" data-category="Teknologi" data-level="Lanjutan"><td><div class="d-flex align-items-center gap-2"><div class="course-thumb" style="background:#e9f9ef;color:#16a34a"><i class="bi bi-database"></i></div><div><div class="fw-semibold">Data Analytics Lanjutan</div><div class="muted small">KRS-004</div></div></div></td><td>Rina Putri</td><td class="student-count">95</td><td>Teknologi</td><td><span class="badge text-bg-secondary">Nonaktif</span></td><td><div class="dropdown"><button class="btn btn-sm btn-light border dropdown-toggle" data-bs-toggle="dropdown">Aksi</button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item view-course">Lihat detail</button></li><li><button class="dropdown-item edit-course">Edit</button></li><li><button class="dropdown-item text-danger delete-course">Hapus</button></li></ul></div></td></tr>
+        </tbody></table></div><div class="small muted mt-3" id="tableInfo">Menampilkan 4 data kursus contoh.</div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-xl-6" id="tasks"><div class="content-card p-3 p-lg-4 h-100"><div class="d-flex justify-content-between align-items-center mb-3"><div><h2 class="section-title h5 mb-1">Tugas Terbaru</h2><p class="muted small mb-0">Aktivitas yang perlu ditinjau.</p></div><span class="badge text-bg-warning">5 menunggu</span></div><div class="list-group list-group-flush"><div class="list-group-item px-0 d-flex justify-content-between"><div><div class="fw-semibold">Project Landing Page</div><div class="muted small">Dasar Pemrograman Web · 12 siswa</div></div><span class="badge text-bg-warning align-self-center">Periksa</span></div><div class="list-group-item px-0 d-flex justify-content-between"><div><div class="fw-semibold">Wireframe Aplikasi</div><div class="muted small">UI/UX Design · 8 siswa</div></div><span class="badge text-bg-warning align-self-center">Periksa</span></div><div class="list-group-item px-0 d-flex justify-content-between"><div><div class="fw-semibold">Rencana Konten</div><div class="muted small">Digital Marketing · 4 siswa</div></div><span class="badge text-bg-success align-self-center">Selesai</span></div></div></div></div>
+        <div class="col-xl-6" id="discussions"><div class="content-card p-3 p-lg-4 h-100"><div class="d-flex justify-content-between align-items-center mb-3"><div><h2 class="section-title h5 mb-1">Diskusi Terbaru</h2><p class="muted small mb-0">Percakapan dari peserta kursus.</p></div><span class="badge text-bg-info">3 baru</span></div><div class="d-flex gap-3 mb-3"><div class="avatar">NA</div><div><div class="fw-semibold small">Nadia Aulia <span class="muted fw-normal">· 10 menit lalu</span></div><p class="small mb-0 muted">Bagaimana cara menghubungkan file CSS ke HTML?</p></div></div><div class="d-flex gap-3 mb-3"><div class="avatar">RF</div><div><div class="fw-semibold small">Rafi Firmansyah <span class="muted fw-normal">· 1 jam lalu</span></div><p class="small mb-0 muted">Apakah materi minggu ini sudah tersedia?</p></div></div><div class="d-flex gap-3"><div class="avatar">DP</div><div><div class="fw-semibold small">Dina Putri <span class="muted fw-normal">· 3 jam lalu</span></div><p class="small mb-0 muted">Saya ingin bertanya tentang tugas akhir.</p></div></div></div></div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-xl-6"><div class="content-card p-3 p-lg-4 h-100" id="profile"><h2 class="section-title h5 mb-1">Edit Profil Admin</h2><p class="muted small mb-3">Perbarui informasi akun administrator.</p><form id="profileForm" class="needs-validation" novalidate><div class="row g-3"><div class="col-md-6"><label class="form-label" for="adminName">Nama lengkap</label><input class="form-control" id="adminName" type="text" value="Admin Demo" required><div class="invalid-feedback">Nama wajib diisi.</div></div><div class="col-md-6"><label class="form-label" for="adminEmail">Email</label><div class="input-group"><span class="input-group-text"><i class="bi bi-envelope"></i></span><input class="form-control" id="adminEmail" type="email" value="admin@edumanage.id" required><div class="invalid-feedback">Masukkan email yang valid.</div></div></div><div class="col-12"><label class="form-label" for="adminBio">Deskripsi singkat</label><textarea class="form-control" id="adminBio" rows="2" placeholder="Tuliskan deskripsi profil...">Administrator platform EduManage.</textarea></div><div class="col-12"><label class="form-label" for="adminPhoto">Foto profil</label><input class="form-control" id="adminPhoto" type="file" accept="image/*"></div><div class="col-12"><button class="btn btn-primary" type="submit">Simpan Profil</button></div></div></form></div></div>
+        <div class="col-xl-6" id="settings"><div class="content-card p-3 p-lg-4 h-100"><h2 class="section-title h5 mb-1">Preferensi Admin</h2><p class="muted small mb-3">Contoh penggunaan berbagai jenis form input Bootstrap.</p><form id="preferencesForm"><div class="mb-3"><label class="form-label" for="notifyEmail">Email notifikasi</label><div class="input-group"><span class="input-group-text"><i class="bi bi-at"></i></span><input class="form-control" id="notifyEmail" type="email" placeholder="nama@email.com"></div></div><div class="mb-3"><label class="form-label" for="adminRole">Peran pengguna</label><select class="form-select" id="adminRole"><option>Administrator</option><option>Editor Kursus</option><option>Moderator</option></select></div><div class="mb-3"><label class="form-label" for="skillRange">Intensitas notifikasi: <span id="rangeValue">50</span>%</label><input class="form-range" id="skillRange" type="range" min="0" max="100" value="50"></div><div class="mb-3"><div class="form-label">Jenis notifikasi</div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="notifTask" checked><label class="form-check-label" for="notifTask">Notifikasi tugas baru</label></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="notifDiscussion"><label class="form-check-label" for="notifDiscussion">Notifikasi diskusi</label></div></div><div class="mb-3"><div class="form-label">Mode tampilan</div><div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="themeMode" id="themeLight" value="light" checked><label class="form-check-label" for="themeLight">Terang</label></div><div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="themeMode" id="themeDark" value="dark"><label class="form-check-label" for="themeDark">Gelap</label></div></div><div class="mb-3"><label class="form-label" for="themeColor">Warna aksen</label><input class="form-control form-control-color" type="color" id="themeColor" value="#2563eb" title="Pilih warna aksen"></div><button class="btn btn-outline-primary" type="submit">Simpan Preferensi</button></form></div></div>
+      </div>
+      <footer class="text-center muted small py-4">© 2026 EduManage · Dashboard Admin Sistem Manajemen Kursus Online</footer>
+    </section>
+  </div>
+</main>
+
+<!-- Modal tambah kursus: mencakup text, select, textarea, file, checkbox, radio, dan validation. -->
+<div class="modal fade" id="addCourseModal" tabindex="-1" aria-labelledby="addCourseTitle" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content border-0 rounded-4"><div class="modal-header"><div><h2 class="modal-title h5 fw-bold" id="addCourseTitle">Tambah Kursus Baru</h2><p class="muted small mb-0">Lengkapi informasi kursus di bawah ini.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div><div class="modal-body"><form id="courseForm" class="needs-validation" novalidate><div class="row g-3"><div class="col-md-6"><label class="form-label" for="courseName">Nama kursus</label><input class="form-control" id="courseName" type="text" placeholder="Contoh: Belajar HTML" required><div class="invalid-feedback">Nama kursus wajib diisi.</div></div><div class="col-md-6"><label class="form-label" for="instructor">Nama pengajar</label><input class="form-control" id="instructor" type="text" placeholder="Nama pengajar" required><div class="invalid-feedback">Nama pengajar wajib diisi.</div></div><div class="col-md-6"><label class="form-label" for="courseCategory">Kategori</label><select class="form-select" id="courseCategory" required><option value="">Pilih kategori</option><option>Teknologi</option><option>Desain</option><option>Bisnis</option></select><div class="invalid-feedback">Pilih kategori kursus.</div></div><div class="col-md-6"><label class="form-label" for="courseLevel">Tingkat kesulitan</label><select class="form-select" id="courseLevel" required><option value="">Pilih tingkat</option><option>Pemula</option><option>Menengah</option><option>Lanjutan</option></select><div class="invalid-feedback">Pilih tingkat kursus.</div></div><div class="col-12"><label class="form-label" for="courseDescription">Deskripsi kursus</label><textarea class="form-control" id="courseDescription" rows="3" placeholder="Jelaskan materi kursus..."></textarea></div><div class="col-md-6"><label class="form-label" for="courseImage">Thumbnail kursus</label><input class="form-control" type="file" id="courseImage" accept="image/*"></div><div class="col-md-6"><label class="form-label" for="courseStatus">Status publikasi</label><select class="form-select" id="courseStatus"><option>Draft</option><option>Aktif</option><option>Nonaktif</option></select></div><div class="col-12"><div class="form-label">Fasilitas kursus</div><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="certificate"><label class="form-check-label" for="certificate">Sertifikat</label></div><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="discussion"><label class="form-check-label" for="discussion">Forum diskusi</label></div><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="download"><label class="form-check-label" for="download">Materi unduhan</label></div></div><div class="col-12"><div class="form-label">Akses kursus</div><div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="access" id="publicAccess" value="Publik" checked><label class="form-check-label" for="publicAccess">Publik</label></div><div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="access" id="privateAccess" value="Terbatas"><label class="form-check-label" for="privateAccess">Terbatas</label></div></div></div></form></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button type="submit" form="courseForm" class="btn btn-primary">Simpan Kursus</button></div></div></div></div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true"><div class="toast-header"><i class="bi bi-check-circle-fill text-success me-2"></i><strong class="me-auto">EduManage</strong><small>Baru saja</small><button type="button" class="btn-close" data-bs-dismiss="toast"></button></div><div class="toast-body" id="toastMessage">Perubahan berhasil disimpan.</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const toast = new bootstrap.Toast(document.getElementById('appToast'));
+  function notify(message){document.getElementById('toastMessage').textContent=message;toast.show();}
+  function updateCourseCount(){document.getElementById('totalCourses').textContent=document.querySelectorAll('#courseTableBody tr').length;}
+  function filterCourses(){
+    const q=document.getElementById('advancedSearch').value.toLowerCase();
+    const category=document.getElementById('categoryFilter').value;
+    const level=document.getElementById('levelFilter').value;
+    const rows=[...document.querySelectorAll('#courseTableBody tr')];let visible=0;
+    rows.forEach(row=>{const matchText=row.innerText.toLowerCase().includes(q);const matchCategory=category==='all'||row.dataset.category===category;const matchLevel=level==='all'||row.dataset.level===level;const matchStatus=!window.activeStatus||window.activeStatus==='all'||row.dataset.status===window.activeStatus;const show=matchText&&matchCategory&&matchLevel&&matchStatus;row.classList.toggle('d-none',!show);if(show)visible++;});
+    document.getElementById('tableInfo').textContent=`Menampilkan ${visible} dari ${rows.length} data kursus.`;
+  }
+  document.getElementById('advancedSearch').addEventListener('input',filterCourses);
+  document.getElementById('navSearchInput').addEventListener('input',e=>{document.getElementById('advancedSearch').value=e.target.value;filterCourses();});
+  document.getElementById('navbarSearch').addEventListener('submit',e=>{e.preventDefault();document.getElementById('courses').scrollIntoView({behavior:'smooth'});});
+  document.querySelectorAll('.status-filter').forEach(btn=>btn.addEventListener('click',()=>{window.activeStatus=btn.dataset.status;filterCourses();}));
+  ['categoryFilter','levelFilter'].forEach(id=>document.getElementById(id).addEventListener('change',filterCourses));
+  document.getElementById('resetFilters').addEventListener('click',()=>{document.getElementById('advancedSearch').value='';document.getElementById('navSearchInput').value='';document.getElementById('categoryFilter').value='all';document.getElementById('levelFilter').value='all';window.activeStatus='all';filterCourses();});
+  document.getElementById('courseForm').addEventListener('submit',e=>{
+    e.preventDefault();const form=e.currentTarget;if(!form.checkValidity()){form.classList.add('was-validated');return;}
+    const name=document.getElementById('courseName').value.trim(),teacher=document.getElementById('instructor').value.trim(),category=document.getElementById('courseCategory').value,level=document.getElementById('courseLevel').value,status=document.getElementById('courseStatus').value;
+    const icon=category==='Teknologi'?'bi-code-slash':category==='Desain'?'bi-palette':'bi-graph-up';const color=category==='Teknologi'?'#eaf1ff':category==='Desain'?'#f3e8ff':'#fff5e6';const ink=category==='Teknologi'?'#2563eb':category==='Desain'?'#9333ea':'#d97706';const badge=status==='Aktif'?'success':status==='Draft'?'warning':'secondary';
+    const tr=document.createElement('tr');tr.dataset.status=status;tr.dataset.category=category;tr.dataset.level=level;
+    tr.innerHTML=`<td><div class="d-flex align-items-center gap-2"><div class="course-thumb" style="background:${color};color:${ink}"><i class="bi ${icon}"></i></div><div><div class="fw-semibold"></div><div class="muted small">KRS-BARU</div></div></div></td><td></td><td class="student-count">0</td><td></td><td><span class="badge text-bg-${badge}">${status}</span></td><td><div class="dropdown"><button class="btn btn-sm btn-light border dropdown-toggle" data-bs-toggle="dropdown">Aksi</button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item view-course">Lihat detail</button></li><li><button class="dropdown-item edit-course">Edit</button></li><li><button class="dropdown-item text-danger delete-course">Hapus</button></li></ul></div></td>`;
+    tr.querySelector('.fw-semibold').textContent=name;tr.children[1].textContent=teacher;tr.children[3].textContent=category;document.getElementById('courseTableBody').prepend(tr);updateCourseCount();filterCourses();bootstrap.Modal.getInstance(document.getElementById('addCourseModal')).hide();form.reset();form.classList.remove('was-validated');notify('Kursus baru berhasil ditambahkan.');
+  });
+  document.getElementById('courseTableBody').addEventListener('click',e=>{
+    const row=e.target.closest('tr');if(!row)return;
+    if(e.target.closest('.delete-course')){if(confirm('Yakin ingin menghapus kursus ini?')){row.remove();updateCourseCount();filterCourses();notify('Kursus berhasil dihapus.');}}
+    if(e.target.closest('.view-course'))notify('Detail kursus: '+row.children[0].innerText.replace(/\n/g,' ')+' | Pengajar: '+row.children[1].innerText);
+    if(e.target.closest('.edit-course')){const current=row.children[0].innerText.split('\n')[0];const updated=prompt('Ubah nama kursus:',current);if(updated&&updated.trim()){row.querySelector('.fw-semibold').textContent=updated.trim();filterCourses();notify('Nama kursus berhasil diperbarui.');}}
+  });
+  document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.checkValidity()){f.classList.add('was-validated');return;}notify('Profil admin berhasil diperbarui.');});
+  document.getElementById('preferencesForm').addEventListener('submit',e=>{e.preventDefault();notify('Preferensi admin berhasil disimpan.');});
+  document.getElementById('quickSettings').addEventListener('submit',e=>{e.preventDefault();const show=document.getElementById('showStudentCount').checked;document.querySelectorAll('.student-count').forEach(el=>el.classList.toggle('d-none',!show));notify('Pengaturan tampilan berhasil disimpan.');});
+  document.getElementById('skillRange').addEventListener('input',e=>document.getElementById('rangeValue').textContent=e.target.value);
+  document.getElementById('themeColor').addEventListener('input',e=>document.documentElement.style.setProperty('--blue',e.target.value));
+  document.getElementById('logoutBtn').addEventListener('click',e=>{e.preventDefault();notify('Ini merupakan dashboard demo. Fitur login belum terhubung.');});
+  document.getElementById('themeDark').addEventListener('change',e=>{if(e.target.checked){document.body.style.background='#e2e8f0';notify('Mode gelap simulasi dipilih.');}});
+  document.getElementById('themeLight').addEventListener('change',e=>{if(e.target.checked){document.body.style.background='var(--bg)';notify('Mode terang dipilih.');}});
+  window.activeStatus='all';filterCourses();
+</script>
+</body>
+</html>
